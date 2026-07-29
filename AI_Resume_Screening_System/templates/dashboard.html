@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Resume Screening Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+<h1>🤖 AI Resume Screening Dashboard</h1>
+
+<p>Recruitment Analytics & ATS Management System</p>
+
+<div class="buttons">
+
+<a href="/">
+<button>🏠 Home</button>
+</a>
+
+<a href="/upload">
+<button>📄 Upload Resume</button>
+</a>
+
+<a href="/logout">
+<button>🚪 Logout</button>
+</a>
+
+</div>
+
+</div>
+
+<div class="cards">
+
+
+
+<div class="card blue">
+    <h2>{{ total }}</h2>
+    <span>Total Candidates</span>
+</div>
+
+<div class="card green">
+    <h2>{{ average }}%</h2>
+    <span>Average ATS Score</span>
+</div>
+
+<div class="card orange">
+    <h2>{{ shortlisted }}</h2>
+    <span>Shortlisted</span>
+</div>
+
+<div class="card purple">
+    <h2>{{ rejected }}</h2>
+    <span>Rejected</span>
+</div>
+
+</div>
+
+<div class="search-area">
+
+<input
+type="text"
+id="searchInput"
+placeholder="🔍 Search by Name, Email, Skill or Role">
+
+<select id="roleFilter">
+
+<option value="">All Roles</option>
+
+<option>Java Developer</option>
+
+<option>Python Developer</option>
+
+<option>Data Analyst</option>
+
+<option>Full Stack Developer</option>
+
+<option>Machine Learning Engineer</option>
+
+</select>
+
+</div>
+
+<div class="table-box">
+
+<table id="candidateTable">
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>Email</th>
+
+<th>Phone</th>
+
+<th>Skills</th>
+
+<th>Role</th>
+
+<th>ATS</th>
+
+<th>View Resume</th>
+
+<th>Download</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for c in candidates %}
+
+<tr>
+
+<td>{{ c[0] }}</td>
+
+<td>{{ c[1] }}</td>
+
+<td>{{ c[2] }}</td>
+
+<td>{{ c[3] }}</td>
+
+<td>{{ c[4] }}</td>
+
+<td>{{ c[5] }}</td>
+
+<td>
+
+{% if c[6] >= 80 %}
+
+<span class="badge green">{{ c[6] }}%</span>
+
+{% elif c[6] >= 60 %}
+
+<span class="badge orange">{{ c[6] }}%</span>
+
+{% else %}
+
+<span class="badge red">{{ c[6] }}%</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
+<a href="{{ url_for('view_resume', filename=c[7]) }}" target="_blank">
+
+<button class="view-btn">
+
+👁 View
+
+</button>
+
+</a>
+
+</td>
+
+<td>
+
+<a href="{{ url_for('download_resume', filename=c[7]) }}">
+
+<button class="download-btn">
+
+⬇ Download
+
+</button>
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<script>
+
+const searchInput=document.getElementById("searchInput");
+
+const roleFilter=document.getElementById("roleFilter");
+
+const rows=document.querySelectorAll("#candidateTable tbody tr");
+
+function filterTable(){
+
+const search=searchInput.value.toLowerCase();
+
+const role=roleFilter.value.toLowerCase();
+
+rows.forEach(row=>{
+
+const text=row.innerText.toLowerCase();
+
+const roleCell=row.cells[5].innerText.toLowerCase();
+
+const matchSearch=text.includes(search);
+
+const matchRole=role==="" || roleCell.includes(role);
+
+row.style.display=(matchSearch && matchRole)?"":"none";
+
+});
+
+}
+
+searchInput.addEventListener("keyup",filterTable);
+
+roleFilter.addEventListener("change",filterTable);
+
+</script>
+
+</body>
+
+</html>

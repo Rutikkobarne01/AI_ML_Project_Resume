@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Resume Screening - HR Login</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/login.css') }}">
+
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <h1>🤖 AI Resume Screening</h1>
+
+    <h2>HR Admin Login</h2>
+
+    <p>Please login to continue</p>
+
+    {% if error %}
+
+    <div class="error">
+
+        {{ error }}
+
+    </div>
+
+    {% endif %}
+
+    <form action="/login" method="POST">
+
+        <input
+            type="email"
+            name="email"
+            placeholder="Enter HR Email"
+            required>
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Enter Password"
+            required>
+
+        <button type="submit">
+
+            🔐 Login
+
+        </button>
+
+    </form>
+
+    <div class="login-footer">
+
+        <p>AI Powered Resume Screening System</p>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

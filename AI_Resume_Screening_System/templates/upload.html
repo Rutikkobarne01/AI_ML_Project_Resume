@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Upload Resume</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="upload-page">
+
+<div class="upload-card">
+
+<h1>📄 AI Resume Analyzer</h1>
+
+<p>
+
+Upload your Resume (PDF/DOCX)
+
+</p>
+
+<form action="/upload" method="POST" enctype="multipart/form-data">
+
+<label class="drop-area">
+
+<input
+type="file"
+name="resume"
+required>
+
+<div>
+
+<h2>
+
+📁
+
+</h2>
+
+<h3>
+
+Choose Resume
+
+</h3>
+
+<p>
+
+Drag & Drop or Click Here
+
+</p>
+
+</div>
+
+</label>
+
+<br>
+
+<button>
+
+🚀 Analyze Resume
+
+</button>
+
+</form>
+
+<a href="/" class="back-btn">
+
+⬅ Back Home
+
+</a>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
